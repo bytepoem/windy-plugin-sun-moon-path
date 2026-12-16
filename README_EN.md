@@ -139,7 +139,7 @@ Minimize scope keeps the standard collapsed layout by default. Choose to hide ev
 
 ## Usage limits
 
-- **Planning time differs from now.** The shared time strip uses the location's time zone and resets to the current time when refreshed or reopened. Sun/Moon lines labeled `now` always show the actual current instant.
+- **Planning time differs from now.** The shared time strip uses the site's time zone, with Beijing time (UTC+8) for sites in Xinjiang. It resets to the current time when refreshed or reopened. Sun/Moon lines labeled `now` always show the actual current instant.
 - **Sky charts show directions, not distances.** Milky Way bands and rainbow arcs are geometric illustrations; stroke widths are not actual angular widths or visibility guarantees.
 - **Cloud distances are geometric references.** Local cloud heights do not describe distant clouds. Cloud-distance calculations do not check weather, terrain or cloud thickness along the path and cannot guarantee visibility, sunrise/sunset glow or fiery clouds. See [cloud calculation principles and limits](docs/cloud-obstruction.md) (Chinese).
 - **Sources and timestamps differ.** Weather, observing windows and favorite comparisons share the selected source. Automatic cloud heights come from Windy; satellite and radar show their own observation times. Missing data remain unknown without automatic source switching.

@@ -57,7 +57,11 @@ describe('time zone boundary diagnostics', () => {
         expect(JSON.stringify(safe)).not.toMatch(/secret|private/);
     });
 
-    it.each(['Asia/Shanghai', 'America/New_York', 'Asia/Kathmandu'])('preserves land zone %s', zone => {
+    it.each(['Asia/Shanghai', 'America/New_York', 'Asia/Kathmandu', 'Asia/Thimphu'])('preserves land zone %s', zone => {
         expect(resolveObservationTimeZone(zone)).toBe(zone);
+    });
+
+    it.each(['Asia/Urumqi', 'Asia/Kashgar'])('uses Beijing time for Windy zone %s', zone => {
+        expect(resolveObservationTimeZone(zone)).toBe('Asia/Shanghai');
     });
 });

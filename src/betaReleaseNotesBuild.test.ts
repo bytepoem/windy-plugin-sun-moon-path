@@ -19,8 +19,8 @@ describe('beta release notes development asset', () => {
         };
         const formalNotes = JSON.parse(formalNotesSource) as typeof notes;
 
-        expect(notes.version).toBe('0.13.5');
-        expect(notes.releasedAt).toBe('2026-11-25');
+        expect(notes.version).toBe('0.13.6');
+        expect(notes.releasedAt).toBe('2026-12-14');
         // Development notes retain their own version after merging a formal patch release.
         expect(formalNotes.version).toBe('0.12.6');
         expect(formalNotes.zh.items).toHaveLength(1);
@@ -60,12 +60,14 @@ describe('release note publishing contract', () => {
         });
 
         expect(result.channel).toBe('beta');
-        expect(result.latestVersion).toBe('0.13.5');
+        expect(result.latestVersion).toBe('0.13.6');
         expect(result.notesStatus).toBe('loaded');
-        expect(result.seriesNotes.map(notes => notes.version)).toEqual(['0.13.5', '0.13.4', '0.13.3', '0.13.2', '0.13.1', '0.13.0']);
+        expect(result.seriesNotes.map(notes => notes.version)).toEqual(['0.13.6', ...currentSeriesVersions]);
         expect(result.seriesNotes.slice(1)).toEqual(
-            currentSeriesVersions.slice(1).map(version => JSON.parse(sources[`../release-notes/${version}.json`] as string)),
+            currentSeriesVersions.map(version => JSON.parse(sources[`../release-notes/${version}.json`] as string)),
         );
+        expect(result.notes?.zh.items).toEqual([{ type: 'fixed', text: expect.stringContaining('新疆机位') }]);
+        expect(result.notes?.en.items).toEqual([{ type: 'fixed', text: expect.stringContaining('sites in Xinjiang') }]);
         for (const language of ['zh', 'en'] as const) {
             const publishedTexts = Object.entries(sources)
                 .filter(([path]) => !path.endsWith('/beta.json'))

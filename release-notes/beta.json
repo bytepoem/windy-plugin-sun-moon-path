@@ -1,23 +1,23 @@
 {
-  "version": "0.13.5",
-  "releasedAt": "2026-11-25",
+  "version": "0.13.6",
+  "releasedAt": "2026-12-14",
   "zh": {
-    "title": "多日日月升落窗口",
-    "summary": "在多日总览规划日出、日落、月升和月落。",
+    "title": "新疆机位时区修正",
+    "summary": "新疆机位的规划时间统一使用北京时间（UTC+8）。",
     "items": [
       {
-        "type": "new",
-        "text": "新增日出、月升和月落目标窗口。日月升落均取事件前后各一小时。7 天总览在窗口缺少预报时次时，可标注距事件不超过 90 分钟的最近一笔作为参考。点按起始日期即可打开日历。"
+        "type": "fixed",
+        "text": "新疆机位的日期时间、天文事件和天气预报统一使用北京时间，方便与手机时间和拍摄计划对照。"
       }
     ]
   },
   "en": {
-    "title": "Multi-day Sun and Moon rise/set windows",
-    "summary": "Plan sunrise, sunset, moonrise and moonset in the multi-day overview.",
+    "title": "Time zone fix for sites in Xinjiang",
+    "summary": "Planning times for sites in Xinjiang now use Beijing time (UTC+8).",
     "items": [
       {
-        "type": "new",
-        "text": "Added sunrise, moonrise and moonset targets. All Sun and Moon rise/set windows span an hour on either side. If the 7-day overview has no sample in a window, it can label the nearest forecast up to 90 minutes from the event as a reference. Select the start date to open the calendar."
+        "type": "fixed",
+        "text": "Dates, astronomical events and weather forecasts for sites in Xinjiang now use Beijing time, making them easier to compare with your phone clock and shooting plans."
       }
     ]
   }
