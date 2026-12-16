@@ -81,6 +81,23 @@ const createPort = (): FavoriteComparisonPlannerPort => ({
 });
 
 describe('favorite comparison planner', () => {
+    it('uses the same Beijing time zone for Xinjiang and other mainland Chinese sites', async () => {
+        const port = createPort();
+        const xinjiangTarget = { ...targets[0], location: { lat: 48.65, lon: 87 } };
+        vi.mocked(port.getTimeZone).mockImplementation(async location => (
+            location === xinjiangTarget.location ? 'Asia/Urumqi' : 'Asia/Shanghai'
+        ));
+        const session = await createFavoriteComparisonPlanner(port).prepare({
+            targets: [xinjiangTarget, targets[1]], dateInput: '2026-12-03', requestedAt: Date.UTC(2026, 11, 3),
+            signal: new AbortController().signal,
+        });
+
+        expect(session.preparedTargets).toMatchObject([
+            { status: 'ready', timeZone: 'Asia/Shanghai' },
+            { status: 'ready', timeZone: 'Asia/Shanghai' },
+        ]);
+    });
+
     it('retains time zone request classification without failing the other target', async () => {
         const port = createPort();
         vi.mocked(port.getTimeZone).mockRejectedValueOnce(new DOMException('secret', 'TimeoutError'));

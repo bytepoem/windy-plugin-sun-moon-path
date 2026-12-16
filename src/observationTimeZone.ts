@@ -41,6 +41,10 @@ const intlSupports = (value: string): boolean => {
 
 /** Resolve Windy's zone label; retain only classified input features on failure. */
 export const resolveObservationTimeZone = (candidate: unknown): string => {
+    // Windy can return Xinjiang's UTC+6 zone. Use China's standard time for planning there.
+    if (candidate === 'Asia/Urumqi' || candidate === 'Asia/Kashgar') {
+        return 'Asia/Shanghai';
+    }
     const inputType = candidate === null ? 'null' : candidate === undefined ? 'undefined'
         : typeof candidate === 'string' ? 'string' : 'other';
     const value = typeof candidate === 'string' ? candidate : '';

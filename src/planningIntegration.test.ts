@@ -1,10 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import { Body, Equator, Horizon, Observer } from 'astronomy-engine';
 import { createObservationPlanner } from './observationPlanner';
+import { loadObservationTimeZone } from './observationTimeZone';
+import { createPlanningState, planningDateForLocation } from './planningState';
 import { resolvePlanningTime } from './planningTime';
 import { dateInputForInstant, dateInputToUtcMidnight } from './solar';
 
 describe('astronomy and planning-time integration', () => {
+    it.each([
+        ['2026-12-03T00:39:00Z', '08:39'],
+        ['2026-12-02T16:39:00Z', '00:39'],
+    ])('plans in Beijing time when Windy returns Asia/Urumqi for %s', async (instant, clock) => {
+        const planner = createObservationPlanner({
+            getTimeZone: () => loadObservationTimeZone(async () => ({ data: { TZname: 'Asia/Urumqi' } })),
+            getElevation: async () => 1399,
+        });
+        const now = new Date(instant);
+        const { selection } = createPlanningState(now.getTime());
+        const plan = await planner.plan({ location: { lat: 48.65, lon: 87 }, dateInput: '2026-12-03' });
+        const selectedDate = planningDateForLocation(selection, plan.timeZone, true);
+
+        expect(plan.timeZone).toBe('Asia/Shanghai');
+        expect(selectedDate).toBe('2026-12-03');
+        expect(plan.timeline.dayStart.toISOString()).toBe('2026-12-02T16:00:00.000Z');
+        expect(resolvePlanningTime({ selection, selectedDate: selectedDate!, timeZone: plan.timeZone, now,
+            ready: true, events: plan.timeline.items })).toEqual({ clock, timestamp: now.getTime() });
+    });
+
     it('uses the first valid instant of a day whose midnight is skipped', () => {
         const timeZone = 'America/Santiago';
         const before = dateInputToUtcMidnight('2026-09-05', timeZone);
