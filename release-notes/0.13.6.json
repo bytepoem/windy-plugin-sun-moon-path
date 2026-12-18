@@ -1,0 +1,24 @@
+{
+  "version": "0.13.6",
+  "releasedAt": "2026-12-18",
+  "zh": {
+    "title": "新疆机位时区修正",
+    "summary": "新疆机位的规划时间统一使用北京时间（UTC+8）。",
+    "items": [
+      {
+        "type": "fixed",
+        "text": "新疆机位的日期时间、天文事件和天气预报统一使用北京时间，方便与手机时间和拍摄计划对照。"
+      }
+    ]
+  },
+  "en": {
+    "title": "Time zone fix for sites in Xinjiang",
+    "summary": "Planning times for sites in Xinjiang now use Beijing time (UTC+8).",
+    "items": [
+      {
+        "type": "fixed",
+        "text": "Dates, astronomical events and weather forecasts for sites in Xinjiang now use Beijing time, making them easier to compare with your phone clock and shooting plans."
+      }
+    ]
+  }
+}
